@@ -1,0 +1,224 @@
+X<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>取られ度診断｜あなたは10年で、いくら取られる？</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dela-gothic-one/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp/900.css">
+<style>
+:root{--b:#1E5BFF;--b2:#00A3FF;--r:#E8202A;--ink:#14171F;--mut:#6B7180;--line:#E3E7EF;--soft:#F3F7FF}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff;color:var(--ink);font-family:'Noto Sans JP',system-ui,sans-serif;font-weight:700;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;display:flex;justify-content:center;background:#EEF3FF}
+.app{width:100%;max-width:480px;min-height:100vh;position:relative;overflow:hidden;background:#fff}
+.dela{font-family:'Dela Gothic One','Noto Sans JP',sans-serif;font-weight:400}
+.scr{display:none;position:relative;z-index:1}
+.scr.on{display:block;animation:in .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* start */
+#s0{padding:30px 22px 40px;background:linear-gradient(180deg,#E9F1FF 0%,#fff 58%)}
+.av{width:170px;height:170px;border-radius:50%;margin:10px auto 18px;display:block;object-fit:cover;
+ box-shadow:0 0 0 6px #fff,0 18px 40px rgba(30,91,255,.28);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.tag{display:inline-block;background:linear-gradient(90deg,var(--b),var(--b2));color:#fff;font-size:14px;padding:7px 15px;border-radius:999px}
+.center{text-align:center}
+h1{font-size:40px;line-height:1.28;margin:14px 0 14px;color:var(--ink)}
+h1 .r{color:var(--r)}
+.lead{font-size:16px;line-height:1.8;color:#3A4050}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:20px 16px;font-size:20px;font-family:inherit;font-weight:900;cursor:pointer;text-align:center;text-decoration:none;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.y{background:linear-gradient(90deg,var(--b),var(--b2));color:#fff;box-shadow:0 8px 0 #1440B8,0 14px 30px rgba(30,91,255,.3)}
+.btn.g{background:#06C755;color:#fff;box-shadow:0 8px 0 #04893b;font-size:19px}
+.pulse{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.035)}}
+.sub{font-size:13px;color:var(--mut);margin-top:16px}
+.chips{display:flex;gap:8px;justify-content:center;margin:22px 0 26px;flex-wrap:wrap}
+.chip{font-size:13px;background:#fff;border:1px solid var(--line);padding:7px 13px;border-radius:999px;color:#3A4050;box-shadow:0 2px 8px rgba(20,40,90,.05)}
+/* quiz */
+#s1.on{animation:none}
+#s1{background:#fff;min-height:100vh}
+.qtop{background:linear-gradient(135deg,var(--b),var(--b2));color:#fff;padding:18px 18px 22px}
+.qtop .bar{height:8px;border-radius:4px;background:rgba(255,255,255,.3);overflow:hidden;margin:0 0 16px}
+.qtop .bar i{display:block;height:100%;width:0;background:#fff;transition:width .5s}
+.talk{display:flex;gap:12px;align-items:center}
+.qav{flex:0 0 56px;width:56px;height:56px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff}
+.bub{background:#fff;color:var(--ink);border-radius:14px;padding:10px 13px;font-size:15px;line-height:1.5;position:relative}
+.bub:before{content:"";position:absolute;left:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:0;border-right-color:#fff}
+.qbody{padding:22px 20px 30px}
+#s1 .qn{font-size:15px;color:var(--b)}
+#s1 .qt{font-size:24px;font-weight:900;line-height:1.45;margin:6px 0 20px}
+.opt{display:flex;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid var(--line);color:var(--ink);border-radius:14px;padding:17px 14px;font-size:18px;font-family:inherit;font-weight:700;cursor:pointer;margin-bottom:12px;box-shadow:0 3px 10px rgba(20,40,90,.05);transition:border-color .15s,background .15s,transform .12s}
+.opt b{flex:0 0 32px;height:32px;border-radius:50%;background:var(--soft);color:var(--b);display:flex;align-items:center;justify-content:center;font-size:16px;margin-right:12px}
+.opt.sel{background:var(--b);color:#fff;border-color:var(--b);transform:scale(.98)}
+.opt.sel b{background:#fff;color:var(--b)}
+.back{background:none;border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:10px 16px;font-family:inherit;font-size:14px;margin-top:8px;cursor:pointer}.back[disabled]{opacity:.3}
+/* loading */
+.ld{text-align:center;padding-top:140px;min-height:100vh;background:linear-gradient(180deg,#E9F1FF,#fff)}
+.ld .av{width:120px;height:120px}
+.dots span{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--b);margin:0 5px;animation:dot 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-10px);opacity:.4}}
+/* result */
+#s3{padding:0 0 50px}
+.rhead{background:linear-gradient(180deg,#E9F1FF,#fff);padding:30px 20px 10px}
+.type{font-size:15px;color:#fff;background:linear-gradient(90deg,var(--b),var(--b2));display:inline-block;padding:6px 14px;border-radius:8px}
+.tname{font-size:30px;margin:12px 0 4px}
+.hit{margin:22px 0 6px;font-size:20px}
+.big{font-size:84px;line-height:1;color:var(--r);letter-spacing:-.02em}
+.big small{font-size:34px}
+.take{font-size:26px;margin-top:6px}
+.yr{display:inline-block;margin-top:14px;font-size:15px;color:#3A4050;background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+.rbody{padding:0 20px}
+.tdesc{font-size:16px;line-height:1.8;margin:20px 0 4px;color:#3A4050}
+h2{font-size:20px;margin:30px 0 14px}
+.cause{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px;position:relative;overflow:hidden;box-shadow:0 4px 14px rgba(20,40,90,.06)}
+.cause .no{font-weight:900;color:var(--b);font-size:15px}
+.cause .ct{font-size:19px;margin:6px 0 4px}
+.cause .cy{color:var(--r);font-size:22px;font-weight:900}
+.cause .cx{font-size:15px;line-height:1.75;color:#4A5060;margin-top:8px}
+.lock .inner{filter:blur(6px);user-select:none}
+.lock::after{content:"🔒 続きはLINEで";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--ink);background:rgba(255,255,255,.35)}
+.cta{margin-top:26px;border-radius:20px;padding:22px 18px;background:linear-gradient(160deg,#F1F6FF,#fff);border:2px solid var(--b);text-align:center}
+.cta .c1{font-size:19px;line-height:1.55}
+.cta .c1 b{color:var(--b)}
+.cta ul{list-style:none;text-align:left;margin:16px 0 18px;font-size:15px;line-height:1.7;color:#3A4050}
+.cta li{padding-left:28px;position:relative;margin:6px 0}
+.cta li::before{content:"✓";position:absolute;left:4px;color:#06C755}
+.dl{display:inline-block;background:var(--r);color:#fff;font-size:15px;padding:7px 14px;border-radius:8px;margin-bottom:16px}
+.how{font-size:14px;color:#3A4050;margin-top:16px;line-height:1.7}
+.how b{color:var(--b)}
+.share{margin-top:16px;background:#14171F;color:#fff;font-size:16px;padding:15px}
+details{margin-top:30px;font-size:12px;color:var(--mut);line-height:1.8}
+summary{cursor:pointer}
+.retry{display:block;margin:18px auto 0;background:none;border:0;color:var(--mut);font-size:13px;text-decoration:underline;font-family:inherit;cursor:pointer}
+</style></head><body><div class="app">
+
+<section class="scr on center" id="s0">
+ <span class="tag">30秒・8問・無料</span>
+ <img class="av" src="" data-ic alt="">
+ <h1 class="dela">あなたは10年で<br><span class="r">いくら取られる？</span></h1>
+ <p class="lead">銀行、スマホ、カード、税金。<br>気づかないうちに出ていくお金を、<br>8問で数字にする。</p>
+ <div class="chips"><span class="chip">登録なしで結果が出る</span><span class="chip">押すだけ</span></div>
+ <button class="btn y pulse" onclick="go()">診断をはじめる</button>
+ <p class="sub">正解・不正解はない。今に一番近いものを選ぶだけ。</p>
+</section>
+
+<section class="scr" id="s1">
+ <div class="qtop"><div class="bar"><i id="bar"></i></div>
+  <div class="talk"><img class="qav" src="" data-ic alt=""><div class="bub" id="bub"></div></div></div>
+ <div class="qbody">
+  <div class="qn" id="qn">質問 1 / 8</div>
+  <div class="qt" id="qt"></div>
+  <div id="opts"></div>
+  <button class="back" id="back" onclick="back()">← 戻る</button>
+ </div>
+</section>
+
+<section class="scr" id="s2"><div class="ld">
+ <img class="av" src="" data-ic alt="">
+ <p style="font-size:18px;margin:18px 0 16px">あなたの「取られ方」を計算中</p>
+ <div class="dots"><span></span><span></span><span></span></div></div>
+</section>
+
+<section class="scr" id="s3">
+ <div class="center rhead">
+  <span class="type">あなたのタイプ</span>
+  <div class="tname dela" id="tname"></div>
+  <div class="hit">このままだと、10年で</div>
+  <div class="big dela"><span id="big">0</span><small>万円</small></div>
+  <div class="take dela">取られる</div>
+  <span class="yr" id="yr"></span>
+ </div>
+ <div class="rbody">
+ <p class="tdesc" id="tdesc"></p>
+ <h2>取られている原因 トップ3</h2>
+ <div id="causes"></div>
+ <div class="cta">
+  <span class="dl" id="dl">12/31まで無料</span>
+  <div class="c1">残り2つの原因と、<br><b>取り戻す順番</b>はLINEで受け取れる</div>
+  <ul><li id="lt1"></li><li>最初にやる1つと、その次の順番</li><li>お金持ちが黙ってる、お金の仕組みの解説</li></ul>
+  <a class="btn g pulse" href="https://lin.ee/Sl7jw5y" target="_blank" rel="noopener">LINEで診断の続きを受け取る</a>
+  <div class="how">1分で受け取れる。友だち追加のあと<br><b id="kw"></b>と送るだけ<br><span id="kw2"></span></div>
+ </div>
+ <a class="btn share" id="shr" href="#" target="_blank" rel="noopener">結果をXでシェアする</a>
+ <details><summary>計算の前提（目安）</summary>
+  ・預金：物価上昇2%（日銀の物価目標）に対し、普通預金0.5%（大手銀行・税引前、税引後約0.4%）。差の1.6%が毎年目減りするとして計算。残高は回答の真ん中の値（25万・150万・500万円）。<br>
+  ・リボ：残高30万円・手数料年15%の場合。分割：年10万円分を分割払いにした場合の手数料。<br>
+  ・スマホ：大手キャリアの通常プランと格安プランの差を月5,000円として計算（「分からない」は半分の月2,500円）。<br>
+  ・ふるさと納税：年収400万円・独身の上限の目安約4.2万円に対し、返礼品3割相当を受け取れていないとして計算。<br>
+  ・10年分は1年分×10。利息の複利や物価の変化は入れていない。実際の金額は人によって違う。特定の金融商品をすすめるものではない。
+ </details>
+ <button class="retry" onclick="location.reload()">もう一度診断する</button>
+ </div>
+</section>
+</div>
+<script>
+const IC='icon.jpg';document.querySelectorAll('[data-ic]').forEach(e=>e.src=IC);
+const Q=[
+ {b:"最初の質問。正直に答えるほど、数字は正確になる。",t:"給料が入ったら、まず何をする？",o:[["先に貯金・投資に回す",{}],["使って、余ったら貯金",{A:1}],["気づいたら残っていない",{B:1}]]},
+ {b:"銀行に置いたお金が、静かに減っていく話をしよう。",t:"銀行に置いてあるお金は、だいたいいくら？",o:[["50万円まで",{yen:["dep",4000]}],["50万〜300万円",{yen:["dep",24000],A:1}],["300万円以上",{yen:["dep",80000],A:2}]]},
+ {b:"増やす側にいるかどうか、ここで分かれる。",t:"NISAなどの投資は？",o:[["やっている",{D:1}],["少しだけ",{}],["やっていない",{A:1}]]},
+ {b:"便利な払い方ほど、高くつく。",t:"クレジットカードの支払い方は？",o:[["いつも一括",{}],["たまに分割",{yen:["card",8000],C:1}],["リボを使っている",{yen:["revo",45000],C:3}]]},
+ {b:"言えない保険が、一番あやしい。",t:"入っている保険、何にいくら払っているか言える？",o:[["すぐ言える",{}],["なんとなく",{B:1,ins:1}],["分からない",{B:2,ins:1}]]},
+ {b:"毎月の引き落としは、10年で化ける。",t:"スマホは、どこの会社？",o:[["格安スマホ・格安プラン",{}],["大手キャリアの通常プラン",{yen:["phone",60000],B:1}],["よく分からない",{yen:["phone",30000],B:1}]]},
+ {b:"どうせ払う税金の話。",t:"ふるさと納税は？",o:[["毎年やっている",{}],["知っているけど、やっていない",{yen:["furu",13000],B:1}],["よく知らない",{yen:["furu",13000],B:1}]]},
+ {b:"最後の質問。ここが、お金持ちとの一番の差。",t:"会社の給料以外に、お金が入る仕組みは？",o:[["ある",{D:2}],["作ろうとしている",{D:1}],["ない",{noside:1}]]}
+];
+const CZ={
+ dep:{t:"預金が、物価に負けて目減りしている",x:"物価が年2%上がる今、普通預金の0.5%では追いつかない。銀行に置いているだけで、お金の価値は毎年少しずつ減っている。銀行はそのお金を貸して、もっと稼いでいる。"},
+ revo:{t:"リボの手数料を払い続けている",x:"リボは毎月の支払いが一定な分、残高が減りにくい。年15%の手数料は、預金の利息の30倍以上。カード会社にとって一番もうかるお客さんになっている。"},
+ card:{t:"分割の手数料を払っている",x:"分割払いには手数料がのる。1回ずつは小さくても、年に何度も使えば、知らないうちにカード会社へお金が流れている。"},
+ phone:{t:"スマホ代を払いすぎている",x:"同じ回線でも、プランを変えるだけで月数千円変わる。一番もうかっているのは、何年も同じプランのまま払い続ける人。"},
+ furu:{t:"ふるさと納税で、もらえる物をもらっていない",x:"どうせ払う税金の一部で、返礼品を受け取れる仕組み。やらない人は、同じ税金を払って何も受け取っていない。"},
+ ins:{t:"中身を知らない保険にお金を払い続けている",x:"何に入っているか言えない保険は、見直されないまま毎月引き落とされる。保険会社にとって一番ありがたいお客さん。",y:0},
+ noside:{t:"お金が入る口が、給料1本しかない",x:"給料は会社が決める。口が1本だと、取られる側から抜け出せない。お金持ちは、自分が働かなくても入る口を持っている。",y:0}
+};
+const TY={
+ A:{n:"預けっぱなし型",d:"真面目に貯めているのに、置き場所のせいで目減りしている。あなたのお金で稼いでいるのは、あなたではなく銀行。",k:"A"},
+ B:{n:"払いっぱなし型",d:"毎月の引き落としが、見直されないまま静かに出ていっている。一つひとつは小さくても、10年で見ると一番大きい。",k:"B"},
+ C:{n:"手数料を払う側",d:"便利さの代わりに、高い手数料を払い続けている。カード会社にとって、一番ありがたいお客さん。",k:"C"},
+ D:{n:"稼ぐ側予備軍",d:"仕組みはもう分かっている側。足りないのは、回す量と順番だけ。ここから一気に差がつく。",k:"D"}
+};
+let i=0,S={A:0,B:0,C:0,D:0},Y={},F={},H=[];
+function show(id){document.querySelectorAll('.scr').forEach(e=>e.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo(0,0)}
+function go(){show('s1');q()}
+function q(){const x=Q[i];document.getElementById('qn').textContent='質問 '+(i+1)+' / 8';document.getElementById('bar').style.width=(i/8*100)+'%';
+ document.getElementById('qt').textContent=x.t;document.getElementById('bub').textContent=x.b;const o=document.getElementById('opts');o.innerHTML='';
+ x.o.forEach(([l,v],n)=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<b>'+(n+1)+'</b>';b.append(l);b.onclick=()=>pick(b,v);o.appendChild(b)});
+ document.getElementById('back').disabled=!i;}
+function pick(b,v){if(b.dataset.d)return;b.dataset.d=1;H.push(JSON.stringify([S,Y,F]));b.classList.add('sel');for(const k of['A','B','C','D'])if(v[k])S[k]+=v[k];if(v.yen)Y[v.yen[0]]=v.yen[1];if(v.ins)F.ins=1;if(v.noside)F.noside=1;
+ document.getElementById('bar').style.width=((i+1)/8*100)+'%';
+ setTimeout(()=>{i++;if(i<8)q();else{show('s2');setTimeout(res,1600)}},220)}
+function back(){if(!i)return;i--;const h=JSON.parse(H.pop());S=h[0];Y=h[1];F=h[2];q()}
+function man(n){return Math.round(n/1000)/10}
+function res(){
+ const yr=Object.values(Y).reduce((a,b)=>a+b,0);
+ let t;const big=Math.max(Y.dep||0,(Y.phone||0)+(Y.furu||0),(Y.revo||0)+(Y.card||0));
+ if(yr<30000&&S.D>=2)t='D';
+ else if(big===(Y.revo||0)+(Y.card||0)&&big>0)t='C';
+ else if(big===Y.dep&&big>0)t='A';
+ else if(big>0)t='B';
+ else t=['A','B','C','D'].sort((a,b)=>S[b]-S[a])[0];
+ const T=TY[t];document.getElementById('tname').textContent=T.n;document.getElementById('tdesc').textContent=T.d;
+ document.getElementById('kw').textContent='「'+T.k+'」';document.getElementById('kw2').textContent='（'+T.n+'の続きが届く）';
+ document.getElementById('lt1').textContent='「'+T.n+'」専用の、残り2つの原因';
+ const ten=yr*10;document.getElementById('yr').textContent='1年あたり '+yr.toLocaleString()+'円';
+ const el=document.getElementById('big');const tgt=man(ten);const t0=performance.now();
+ (function an(now){const p=Math.min(1,(now-t0)/1300);const e=1-Math.pow(1-p,3);el.textContent=(tgt*e).toFixed(tgt%1?1:0);if(p<1)requestAnimationFrame(an)})(t0);
+ let L=Object.entries(Y).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]).map(e=>({k:e[0],y:e[1]}));
+ if(F.ins)L.push({k:'ins',y:0});if(F.noside)L.push({k:'noside',y:0});
+ for(const k of['noside','ins','dep','phone','furu']){if(L.length>=3)break;if(!L.some(c=>c.k==k))L.push({k,y:0})}
+ L=L.slice(0,3);
+ document.getElementById('causes').innerHTML=L.map((c,j)=>{const z=CZ[c.k];
+  const yen=c.y?'<div class="cy">10年で '+man(c.y*10)+'万円</div>':'';
+  const body='<div class="no">原因 '+(j+1)+'</div><div class="ct">'+z.t+'</div>'+yen+'<div class="cx">'+z.x+'</div>';
+  return j===0?'<div class="cause">'+body+'</div>':'<div class="cause lock"><div class="inner">'+body+'</div></div>'}).join('');
+ const now=new Date(),end=new Date(2026,11,31,23,59);const d=Math.ceil((end-now)/864e5);
+ const dl=document.getElementById('dl');if(d>0)dl.textContent='12/31まで無料・あと'+d+'日';else dl.style.display='none';
+ window._share='私は10年で'+man(ten)+'万円「取られる側」だった。\nタイプは「'+T.n+'」。\nあなたは何円？ #取られ度診断';
+ document.getElementById('shr').href='https://x.com/intent/post?text='+encodeURIComponent(window._share+'\n'+location.href);
+ show('s3')}
+
+</script></body></html>
